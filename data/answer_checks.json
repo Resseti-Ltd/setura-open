@@ -1,0 +1,981 @@
+{
+ "schema_version": "1.0",
+ "about": "An independent computation of each item's answer from its question, used by tools/check_arithmetic.py. Expressions use Python syntax; trigonometric functions take and give degrees. 'rounded' means the answer is a rounded integer; 'tol' overrides the tolerance taken from the answer's decimal places.",
+ "checks": {
+  "item-0001": {
+   "kind": "number",
+   "expr": "(13/5)*(5/4)"
+  },
+  "item-0002": {
+   "kind": "number",
+   "expr": "240*(1-15/100)"
+  },
+  "item-0003": {
+   "kind": "number",
+   "expr": "54/(1+20/100)"
+  },
+  "item-0004": {
+   "kind": "number",
+   "expr": "18000*(1-12/100)**3",
+   "rounded": true
+  },
+  "item-0005": {
+   "kind": "values",
+   "exprs": [
+    "72*5/8",
+    "72*3/8"
+   ]
+  },
+  "item-0006": {
+   "kind": "number",
+   "expr": "6*10/4"
+  },
+  "item-0007": {
+   "kind": "identity",
+   "expr": "3*(2*x+5) - 4*(x-2)"
+  },
+  "item-0008": {
+   "kind": "solve",
+   "lhs": "7*x - 4",
+   "rhs": "3*x + 18",
+   "var": "x",
+   "count": 1
+  },
+  "item-0009": {
+   "kind": "solve",
+   "lhs": "5*(x+2)",
+   "rhs": "35",
+   "var": "x",
+   "count": 1
+  },
+  "item-0010": {
+   "kind": "system",
+   "equations": [
+    [
+     "3*x + 2*y",
+     "16"
+    ],
+    [
+     "5*x - 2*y",
+     "8"
+    ]
+   ]
+  },
+  "item-0011": {
+   "kind": "solve",
+   "lhs": "x**2 + 2*x - 24",
+   "rhs": "0",
+   "var": "x",
+   "count": 2
+  },
+  "item-0012": {
+   "kind": "values",
+   "exprs": [
+    "(5+sqrt(25+32))/4",
+    "(5-sqrt(25+32))/4"
+   ]
+  },
+  "item-0013": {
+   "kind": "formula",
+   "lhs": "v",
+   "rhs": "u + a*t",
+   "subject": "t"
+  },
+  "item-0014": {
+   "kind": "sequence",
+   "terms": [
+    7,
+    11,
+    15,
+    19
+   ]
+  },
+  "item-0015": {
+   "kind": "inequality",
+   "condition": "5 - 3*x > 17",
+   "var": "x"
+  },
+  "item-0016": {
+   "kind": "number",
+   "expr": "0.5*12*7"
+  },
+  "item-0017": {
+   "kind": "number",
+   "expr": "sqrt(13**2 - 5**2)"
+  },
+  "item-0018": {
+   "kind": "number",
+   "expr": "8*tan(35)"
+  },
+  "item-0019": {
+   "kind": "number",
+   "expr": "(5/8)*(4/7)"
+  },
+  "item-0020": {
+   "kind": "number",
+   "expr": "(0*4 + 1*7 + 2*5 + 3*3 + 4*1)/20"
+  },
+  "item-0021": {
+   "kind": "number",
+   "expr": "2/5 + 1/3"
+  },
+  "item-0022": {
+   "kind": "number",
+   "expr": "5/6 - 1/4"
+  },
+  "item-0023": {
+   "kind": "number",
+   "expr": "85/5*3"
+  },
+  "item-0024": {
+   "kind": "number",
+   "expr": "(2+1/3)/(1+3/4)"
+  },
+  "item-0025": {
+   "kind": "number",
+   "expr": "3 + 5/8"
+  },
+  "item-0026": {
+   "kind": "number",
+   "expr": "(1+2/3) + (2+3/4)"
+  },
+  "item-0027": {
+   "kind": "number",
+   "expr": "(4/9)*(3/8)"
+  },
+  "item-0028": {
+   "kind": "number",
+   "expr": "1/2 + 1/5"
+  },
+  "item-0029": {
+   "kind": "number",
+   "expr": "60*(1+15/100)"
+  },
+  "item-0030": {
+   "kind": "number",
+   "expr": "35*(1+20/100)"
+  },
+  "item-0031": {
+   "kind": "number",
+   "expr": "18/40*100"
+  },
+  "item-0032": {
+   "kind": "number",
+   "expr": "(640-544)/640*100"
+  },
+  "item-0033": {
+   "kind": "number",
+   "expr": "84/(1-30/100)"
+  },
+  "item-0034": {
+   "kind": "number",
+   "expr": "150*0.8*1.2"
+  },
+  "item-0035": {
+   "kind": "number",
+   "expr": "2500*1.04**3"
+  },
+  "item-0036": {
+   "kind": "number",
+   "expr": "35/100*260"
+  },
+  "item-0037": {
+   "kind": "identity",
+   "expr": "a**4 * a**3"
+  },
+  "item-0038": {
+   "kind": "identity",
+   "expr": "(2*x**3)**4"
+  },
+  "item-0039": {
+   "kind": "number",
+   "expr": "5**-2"
+  },
+  "item-0040": {
+   "kind": "number",
+   "expr": "(3.2*10**5)*(4*10**3)",
+   "tol": 0
+  },
+  "item-0041": {
+   "kind": "number",
+   "expr": "0.00042",
+   "tol": 0
+  },
+  "item-0042": {
+   "kind": "number",
+   "expr": "27**(2/3)"
+  },
+  "item-0043": {
+   "kind": "number",
+   "expr": "0.006358",
+   "tol": 5e-05
+  },
+  "item-0044": {
+   "kind": "values",
+   "exprs": [
+    "6.4 - 0.05",
+    "6.4 + 0.05"
+   ]
+  },
+  "item-0045": {
+   "kind": "number",
+   "expr": "(8.6+0.05) - (2.3-0.05)"
+  },
+  "item-0046": {
+   "kind": "prime_factorisation",
+   "n": 180
+  },
+  "item-0047": {
+   "kind": "number",
+   "expr": "gcd(36, 60)"
+  },
+  "item-0048": {
+   "kind": "clock",
+   "start": "9:00",
+   "add_minutes": "lcm(12, 18)"
+  },
+  "item-0049": {
+   "kind": "values",
+   "exprs": [
+    "90*4/9",
+    "90*5/9"
+   ]
+  },
+  "item-0050": {
+   "kind": "number",
+   "expr": "300/4*10"
+  },
+  "item-0051": {
+   "kind": "number",
+   "expr": "12/3*5"
+  },
+  "item-0052": {
+   "kind": "number",
+   "expr": "135/1.5"
+  },
+  "item-0053": {
+   "kind": "number",
+   "expr": "2700/340"
+  },
+  "item-0054": {
+   "kind": "number",
+   "expr": "12*2.5"
+  },
+  "item-0055": {
+   "kind": "identity",
+   "expr": "4*(3*x - 5)"
+  },
+  "item-0056": {
+   "kind": "identity",
+   "expr": "(x+3)*(x+7)"
+  },
+  "item-0057": {
+   "kind": "identity",
+   "expr": "(2*x-3)*(x+4)"
+  },
+  "item-0058": {
+   "kind": "identity",
+   "expr": "(x-5)**2"
+  },
+  "item-0059": {
+   "kind": "identity",
+   "expr": "6*x + 15"
+  },
+  "item-0060": {
+   "kind": "identity",
+   "expr": "8*x**2 - 12*x"
+  },
+  "item-0061": {
+   "kind": "identity",
+   "expr": "x**2 - 9*x + 20"
+  },
+  "item-0062": {
+   "kind": "identity",
+   "expr": "3*x**2 + 10*x - 8"
+  },
+  "item-0063": {
+   "kind": "identity",
+   "expr": "5*(x+2) + 3*(x-4)"
+  },
+  "item-0064": {
+   "kind": "solve",
+   "lhs": "3*x + 8",
+   "rhs": "29",
+   "var": "x",
+   "count": 1
+  },
+  "item-0065": {
+   "kind": "solve",
+   "lhs": "x/4 - 3",
+   "rhs": "2",
+   "var": "x",
+   "count": 1
+  },
+  "item-0066": {
+   "kind": "solve",
+   "lhs": "4*(2*x-1)",
+   "rhs": "3*x + 11",
+   "var": "x",
+   "count": 1
+  },
+  "item-0067": {
+   "kind": "solve",
+   "lhs": "5*x + 3",
+   "rhs": "2*x - 9",
+   "var": "x",
+   "count": 1
+  },
+  "item-0068": {
+   "kind": "solve",
+   "lhs": "(2*x+1)/3",
+   "rhs": "(x-2)/4",
+   "var": "x",
+   "count": 1
+  },
+  "item-0069": {
+   "kind": "solve",
+   "lhs": "7 - 2*x",
+   "rhs": "15",
+   "var": "x",
+   "count": 1
+  },
+  "item-0070": {
+   "kind": "solve",
+   "lhs": "2*(2*x+5) + 2*(x-1)",
+   "rhs": "50",
+   "var": "x",
+   "count": 1
+  },
+  "item-0071": {
+   "kind": "solve",
+   "lhs": "6*x - 5",
+   "rhs": "2*x + 19",
+   "var": "x",
+   "count": 1
+  },
+  "item-0072": {
+   "kind": "system",
+   "equations": [
+    [
+     "2*x + 3*y",
+     "13"
+    ],
+    [
+     "2*x + y",
+     "7"
+    ]
+   ]
+  },
+  "item-0073": {
+   "kind": "system",
+   "equations": [
+    [
+     "4*x + y",
+     "14"
+    ],
+    [
+     "3*x - y",
+     "7"
+    ]
+   ]
+  },
+  "item-0074": {
+   "kind": "system",
+   "equations": [
+    [
+     "3*x + 2*y",
+     "12"
+    ],
+    [
+     "x + 2*y",
+     "8"
+    ]
+   ]
+  },
+  "item-0075": {
+   "kind": "system",
+   "equations": [
+    [
+     "3*x + 4*y",
+     "5"
+    ],
+    [
+     "2*x - 3*y",
+     "9"
+    ]
+   ]
+  },
+  "item-0076": {
+   "kind": "system",
+   "equations": [
+    [
+     "y",
+     "3*x - 1"
+    ],
+    [
+     "2*x + y",
+     "14"
+    ]
+   ]
+  },
+  "item-0077": {
+   "kind": "system",
+   "equations": [
+    [
+     "5*x + 2*y",
+     "11"
+    ],
+    [
+     "3*x + 2*y",
+     "5"
+    ]
+   ]
+  },
+  "item-0078": {
+   "kind": "system",
+   "equations": [
+    [
+     "x + y",
+     "10"
+    ],
+    [
+     "x - y",
+     "4"
+    ]
+   ]
+  },
+  "item-0079": {
+   "kind": "formula",
+   "lhs": "y",
+   "rhs": "3*x + 7",
+   "subject": "x"
+  },
+  "item-0080": {
+   "kind": "formula",
+   "lhs": "A",
+   "rhs": "pi*r**2",
+   "subject": "r"
+  },
+  "item-0081": {
+   "kind": "formula",
+   "lhs": "3*x + a",
+   "rhs": "b*x - 5",
+   "subject": "x"
+  },
+  "item-0082": {
+   "kind": "formula",
+   "lhs": "v**2",
+   "rhs": "u**2 + 2*a*s",
+   "subject": "u"
+  },
+  "item-0083": {
+   "kind": "formula",
+   "lhs": "P",
+   "rhs": "2*l + 2*w",
+   "subject": "w"
+  },
+  "item-0084": {
+   "kind": "solve",
+   "lhs": "x**2 - 7*x + 12",
+   "rhs": "0",
+   "var": "x",
+   "count": 2
+  },
+  "item-0085": {
+   "kind": "solve",
+   "lhs": "x**2 + 5*x - 14",
+   "rhs": "0",
+   "var": "x",
+   "count": 2
+  },
+  "item-0086": {
+   "kind": "solve",
+   "lhs": "x**2",
+   "rhs": "5*x",
+   "var": "x",
+   "count": 2
+  },
+  "item-0087": {
+   "kind": "values",
+   "exprs": [
+    "(-4+sqrt(16+28))/2",
+    "(-4-sqrt(16+28))/2"
+   ]
+  },
+  "item-0088": {
+   "kind": "identity",
+   "expr": "x**2 + 8*x + 5"
+  },
+  "item-0089": {
+   "kind": "identity",
+   "expr": "x**2 - 6*x + 2"
+  },
+  "item-0090": {
+   "kind": "identity",
+   "expr": "x**2 + 10*x + 30"
+  },
+  "item-0091": {
+   "kind": "solve",
+   "lhs": "x**2 - 8*x + 3",
+   "rhs": "0",
+   "var": "x",
+   "count": 2,
+   "tol": 1e-09
+  },
+  "item-0092": {
+   "kind": "solve",
+   "lhs": "x**2",
+   "rhs": "49",
+   "var": "x",
+   "count": 2
+  },
+  "item-0093": {
+   "kind": "solve",
+   "lhs": "2*x**2 + 7*x + 3",
+   "rhs": "0",
+   "var": "x",
+   "count": 2
+  },
+  "item-0094": {
+   "kind": "number",
+   "expr": "5*10 - 2"
+  },
+  "item-0095": {
+   "kind": "sequence",
+   "terms": [
+    3,
+    8,
+    13,
+    18
+   ]
+  },
+  "item-0096": {
+   "kind": "sequence",
+   "terms": [
+    20,
+    17,
+    14,
+    11
+   ]
+  },
+  "item-0097": {
+   "kind": "values",
+   "exprs": [
+    "(100-4)/6"
+   ]
+  },
+  "item-0098": {
+   "kind": "sequence",
+   "terms": [
+    2,
+    7,
+    14,
+    23,
+    34
+   ]
+  },
+  "item-0099": {
+   "kind": "inequality",
+   "condition": "4*x + 7 <= 31",
+   "var": "x"
+  },
+  "item-0100": {
+   "kind": "inequality",
+   "condition": "3 - 4*x >= 19",
+   "var": "x"
+  },
+  "item-0101": {
+   "kind": "integer_set",
+   "condition": "-2 < n <= 3",
+   "var": "n"
+  },
+  "item-0102": {
+   "kind": "inequality",
+   "condition": "x**2 < 25",
+   "var": "x"
+  },
+  "item-0103": {
+   "kind": "inequality",
+   "condition": "5*x - 2 > 3*x + 9",
+   "var": "x"
+  },
+  "item-0104": {
+   "kind": "values",
+   "exprs": [
+    "(4*1-3) - (4*0-3)",
+    "0",
+    "4*0 - 3"
+   ]
+  },
+  "item-0105": {
+   "kind": "number",
+   "expr": "(15-3)/(4-1)"
+  },
+  "item-0106": {
+   "kind": "line",
+   "gradient": "3",
+   "point": [
+    2,
+    7
+   ]
+  },
+  "item-0107": {
+   "kind": "line",
+   "gradient": "-1/2",
+   "point": [
+    4,
+    1
+   ]
+  },
+  "item-0108": {
+   "kind": "number",
+   "expr": "-6/3"
+  },
+  "item-0109": {
+   "kind": "values",
+   "exprs": [
+    "(-2)**2 - 3*(-2)",
+    "-2",
+    "(-4)**2 - 3*(-4)",
+    "-4"
+   ]
+  },
+  "item-0110": {
+   "kind": "number",
+   "expr": "9*4"
+  },
+  "item-0111": {
+   "kind": "number",
+   "expr": "10*5"
+  },
+  "item-0112": {
+   "kind": "number",
+   "expr": "(7+11)/2*4"
+  },
+  "item-0113": {
+   "kind": "number",
+   "expr": "10*6 - 4*3"
+  },
+  "item-0114": {
+   "kind": "number",
+   "expr": "3.5*100**2"
+  },
+  "item-0115": {
+   "kind": "number",
+   "expr": "180 - 47"
+  },
+  "item-0116": {
+   "kind": "number",
+   "expr": "(8-2)*180/8"
+  },
+  "item-0117": {
+   "kind": "number",
+   "expr": "(6-2)*180/6"
+  },
+  "item-0118": {
+   "kind": "number",
+   "expr": "180 - 65"
+  },
+  "item-0119": {
+   "kind": "values",
+   "exprs": [
+    "(180-40)/2",
+    "(180-40)/2"
+   ]
+  },
+  "item-0120": {
+   "kind": "number",
+   "expr": "360/24"
+  },
+  "item-0121": {
+   "kind": "number",
+   "expr": "sqrt(6**2 + 8**2)"
+  },
+  "item-0122": {
+   "kind": "number",
+   "expr": "sqrt(5**2 + 9**2)"
+  },
+  "item-0123": {
+   "kind": "number",
+   "expr": "sqrt(5**2 - 1.4**2)"
+  },
+  "item-0124": {
+   "kind": "number",
+   "expr": "sqrt((7-1)**2 + (10-2)**2)"
+  },
+  "item-0125": {
+   "kind": "number",
+   "expr": "sqrt(17**2 - 8**2)"
+  },
+  "item-0126": {
+   "kind": "number",
+   "expr": "sqrt(3**2 + 4**2 + 12**2)"
+  },
+  "item-0127": {
+   "kind": "number",
+   "expr": "sqrt(10**2 - 6**2)"
+  },
+  "item-0128": {
+   "kind": "number",
+   "expr": "12*sin(30)"
+  },
+  "item-0129": {
+   "kind": "number",
+   "expr": "acos(7/10)"
+  },
+  "item-0130": {
+   "kind": "number",
+   "expr": "atan(5/8)"
+  },
+  "item-0131": {
+   "kind": "number",
+   "expr": "9/cos(40)"
+  },
+  "item-0132": {
+   "kind": "number",
+   "expr": "atan(1.2/6)"
+  },
+  "item-0133": {
+   "kind": "number",
+   "expr": "0.5*8*11*sin(50)"
+  },
+  "item-0134": {
+   "kind": "number",
+   "expr": "sqrt(7**2 + 5**2 - 2*7*5*cos(60))"
+  },
+  "item-0135": {
+   "kind": "number",
+   "expr": "pi*6**2"
+  },
+  "item-0136": {
+   "kind": "number",
+   "expr": "pi*10"
+  },
+  "item-0137": {
+   "kind": "number",
+   "expr": "pi*7**2",
+   "rounded": true
+  },
+  "item-0138": {
+   "kind": "number",
+   "expr": "80/360*pi*9**2"
+  },
+  "item-0139": {
+   "kind": "number",
+   "expr": "72/360*2*pi*5"
+  },
+  "item-0140": {
+   "kind": "number",
+   "expr": "2*pi*3"
+  },
+  "item-0141": {
+   "kind": "number",
+   "expr": "5*3*4"
+  },
+  "item-0142": {
+   "kind": "number",
+   "expr": "2*(5*3 + 5*4 + 3*4)"
+  },
+  "item-0143": {
+   "kind": "number",
+   "expr": "pi*4**2*10",
+   "rounded": true
+  },
+  "item-0144": {
+   "kind": "number",
+   "expr": "0.5*6*4*15"
+  },
+  "item-0145": {
+   "kind": "number",
+   "expr": "(1/3)*pi*3**2*4"
+  },
+  "item-0146": {
+   "kind": "number",
+   "expr": "64**(1/3)"
+  },
+  "item-0147": {
+   "kind": "number",
+   "expr": "6*10/4"
+  },
+  "item-0148": {
+   "kind": "number",
+   "expr": "5*3**2"
+  },
+  "item-0149": {
+   "kind": "number",
+   "expr": "16*sqrt(45/20)**3"
+  },
+  "item-0150": {
+   "kind": "number",
+   "expr": "8*9/6"
+  },
+  "item-0151": {
+   "kind": "number",
+   "expr": "2/6"
+  },
+  "item-0152": {
+   "kind": "number",
+   "expr": "1 - 0.35"
+  },
+  "item-0153": {
+   "kind": "number",
+   "expr": "150*0.2"
+  },
+  "item-0154": {
+   "kind": "number",
+   "expr": "1 - 0.3 - 0.45"
+  },
+  "item-0155": {
+   "kind": "number",
+   "expr": "0.2*0.2"
+  },
+  "item-0156": {
+   "kind": "number",
+   "expr": "(4/10)*(6/10) + (6/10)*(4/10)"
+  },
+  "item-0157": {
+   "kind": "number",
+   "expr": "52/80"
+  },
+  "item-0158": {
+   "kind": "number",
+   "expr": "(6/10)*(5/9) + (4/10)*(3/9)"
+  },
+  "item-0159": {
+   "kind": "number",
+   "expr": "(1/2)*(1/2)"
+  },
+  "item-0160": {
+   "kind": "number",
+   "expr": "2/5"
+  },
+  "item-0161": {
+   "kind": "number",
+   "expr": "30 - (18 + 12 - 5)"
+  },
+  "item-0162": {
+   "kind": "number",
+   "expr": "(4+8+7+3+8)/5"
+  },
+  "item-0163": {
+   "kind": "number",
+   "expr": "(5+7)/2"
+  },
+  "item-0164": {
+   "kind": "mode_table",
+   "values": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "freqs": [
+    3,
+    8,
+    6,
+    2
+   ]
+  },
+  "item-0165": {
+   "kind": "number",
+   "expr": "19 - 3"
+  },
+  "item-0166": {
+   "kind": "number",
+   "expr": "(0*5 + 1*8 + 2*4 + 3*3)/20"
+  },
+  "item-0167": {
+   "kind": "number",
+   "expr": "(1*6 + 2*9 + 3*3 + 4*2)/20"
+  },
+  "item-0168": {
+   "kind": "number",
+   "expr": "(5*4 + 15*9 + 25*7)/20"
+  },
+  "item-0169": {
+   "kind": "number",
+   "expr": "(145*6 + 155*10 + 165*4)/20"
+  },
+  "item-0170": {
+   "kind": "number",
+   "expr": "5*7 - (5+9+6+8)"
+  },
+  "item-0171": {
+   "kind": "number",
+   "expr": "(10*64 + 15*74)/25"
+  },
+  "item-0172": {
+   "kind": "number",
+   "expr": "(6+8)/2"
+  },
+  "item-0173": {
+   "kind": "number",
+   "expr": "(12+15+21)/3"
+  },
+  "item-0174": {
+   "kind": "number",
+   "expr": "25/60*360"
+  },
+  "item-0175": {
+   "kind": "number",
+   "expr": "14/40*360"
+  },
+  "item-0176": {
+   "kind": "number",
+   "expr": "32/90*360"
+  },
+  "item-0177": {
+   "kind": "number",
+   "expr": "(12+18+9+15+21)/5"
+  },
+  "item-0178": {
+   "kind": "values",
+   "exprs": [
+    "(-5+sqrt(25+12))/2",
+    "(-5-sqrt(25+12))/2"
+   ]
+  },
+  "item-0179": {
+   "kind": "number",
+   "expr": "60 - (18 + 10)"
+  },
+  "item-0180": {
+   "kind": "median_class",
+   "groups": [
+    [
+     0,
+     9
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     30,
+     39
+    ]
+   ],
+   "freqs": [
+    5,
+    8,
+    12,
+    5
+   ]
+  },
+  "item-0181": {
+   "kind": "number",
+   "expr": "0.5*8*5 + 0.5*6*9"
+  },
+  "item-0182": {
+   "kind": "values",
+   "exprs": [
+    "sqrt(10**2 - 6**2)",
+    "sqrt(17**2 - 8**2)"
+   ]
+  }
+ }
+}

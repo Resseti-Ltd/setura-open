@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "predictions.schema.json",
+  "title": "Predictions for one item",
+  "description": "One line of a predictions JSONL file: a predicted label for each step of one item.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_id", "steps"],
+  "properties": {
+    "item_id": {"type": "string", "pattern": "^item-[0-9]{4}$"},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "label"],
+        "properties": {
+          "index": {"type": "integer", "minimum": 1},
+          "label": {"enum": ["correct", "process_error", "knowledge_gap", "ambiguous"]}
+        }
+      }
+    }
+  }
+}

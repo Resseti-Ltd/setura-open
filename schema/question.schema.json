@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "question.schema.json",
+  "title": "Question and mark scheme",
+  "description": "A question with one or more mark-scheme paths. Each path is a complete way of earning the marks, made of M (method), A (accuracy) and B (independent) criteria. This file has no benchmark-specific fields so it can be used on its own.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "question_id",
+    "question_text",
+    "topic",
+    "answer",
+    "answer_kind",
+    "total_marks",
+    "paths"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this question format.",
+      "const": "1.0"
+    },
+    "question_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "tags": {
+      "description": "Free-form 'key:value' tags, e.g. 'subject:maths', 'tier:higher'.",
+      "type": "array",
+      "items": {"type": "string", "pattern": "^[a-z_]+:[a-z0-9_.-]+$"},
+      "uniqueItems": true
+    },
+    "topic": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "question_text": {
+      "type": "string",
+      "minLength": 5
+    },
+    "answer": {
+      "description": "The fully correct final answer, as a person would write it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "answer_kind": {
+      "enum": ["number", "expression", "equation", "values", "coordinates", "short_answer", "explanation"]
+    },
+    "total_marks": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "calculator": {
+      "description": "true if a calculator is allowed, false if not, null if not stated.",
+      "type": ["boolean", "null"]
+    },
+    "working_required": {
+      "description": "true if the question asks for working or a named method, so a correct answer alone cannot earn full marks.",
+      "type": "boolean"
+    },
+    "paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/path"}
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path_id", "label", "criteria"],
+      "properties": {
+        "path_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+        "label": {"type": "string", "minLength": 3},
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/criterion"}
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "code", "type", "marks", "description", "depends_on"],
+      "properties": {
+        "id": {
+          "description": "Unique within the path. Usually the same as code; use a suffix (e.g. 'M1.b') when a path has two criteria with the same code.",
+          "type": "string",
+          "pattern": "^[MAB][0-9]+(\\.[a-z0-9]+)?$"
+        },
+        "code": {
+          "description": "The mark-scheme code, e.g. M1, A1, B2.",
+          "type": "string",
+          "pattern": "^[MAB][0-9]+$"
+        },
+        "type": {
+          "description": "M = method, A = accuracy (normally depends on an M), B = independent of method.",
+          "enum": ["M", "A", "B"]
+        },
+        "marks": {"type": "integer", "minimum": 1},
+        "description": {"type": "string", "minLength": 3},
+        "depends_on": {
+          "description": "Ids of criteria in the same path that must be earned before this one can be.",
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "accuracy": {
+          "description": "Accuracy condition, e.g. 'cao' (correct answer only), 'oe' (or equivalent), '3sf'.",
+          "type": "string"
+        },
+        "follow_through": {
+          "description": "true if this criterion can be earned from a correct use of an earlier wrong value.",
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

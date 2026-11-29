@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      - name: Validate the dataset
+        run: python tools/validate.py
+
+      - name: Check the arithmetic
+        run: python tools/check_arithmetic.py --list
+
+      - name: Run the tests
+        run: python -m pytest -q
+
+      - name: Run the baseline
+        run: python baseline/baseline.py --out baseline-predictions.jsonl
+
+      - name: Evaluate the baseline
+        run: python eval/evaluate.py --pred baseline-predictions.jsonl

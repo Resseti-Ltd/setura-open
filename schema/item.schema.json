@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item.schema.json",
+  "title": "Benchmark item",
+  "description": "One line of data/items.jsonl: a question with its mark scheme, one student's step-by-step working, and a label, criterion and rationale for every step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "item_id", "strand", "tier", "difficulty", "question", "path_id", "working"],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this item format.",
+      "const": "1.0"
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^item-[0-9]{4}$"
+    },
+    "strand": {
+      "enum": ["number", "algebra", "ratio_proportion", "geometry", "probability", "statistics"]
+    },
+    "tier": {
+      "enum": ["foundation", "higher"]
+    },
+    "difficulty": {
+      "description": "Relative difficulty within the tier.",
+      "enum": ["low", "medium", "high"]
+    },
+    "question": {
+      "$ref": "question.schema.json"
+    },
+    "path_id": {
+      "description": "The mark-scheme path the working follows, or null if it follows none.",
+      "type": ["string", "null"]
+    },
+    "working": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "text", "label", "criterion", "misconception", "rationale"],
+      "properties": {
+        "index": {"type": "integer", "minimum": 1},
+        "text": {"type": "string", "minLength": 1},
+        "label": {"enum": ["correct", "process_error", "knowledge_gap", "ambiguous"]},
+        "criterion": {
+          "description": "Id of the criterion this step works towards or costs. Required for every label except correct.",
+          "type": ["string", "null"]
+        },
+        "misconception": {
+          "description": "Id from data/misconceptions.json, or null.",
+          "type": ["string", "null"]
+        },
+        "rationale": {"type": "string", "minLength": 10}
+      }
+    }
+  }
+}

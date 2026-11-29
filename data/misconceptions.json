@@ -1,0 +1,696 @@
+{
+  "schema_version": "1.0",
+  "about": "Categories of error used to tag steps in items.jsonl. type is the usual reading of an error in this category: conceptual errors are usually knowledge gaps, execution errors usually process errors, and for either the rest of the working decides. It is not a rule: the evidence in a particular piece of working can point another way (see TAXONOMY.md), so a step's label can differ from its category's type. Examples use numbers that do not appear in the dataset where possible.",
+  "entries": [
+    {
+      "id": "arith.slip",
+      "type": "execution",
+      "title": "Arithmetic slip",
+      "description": "A single operation inside a correct method is worked out wrongly, e.g. 7 x 8 = 54."
+    },
+    {
+      "id": "copy.from_question",
+      "type": "execution",
+      "title": "Number copied wrongly from the question",
+      "description": "A value differs from the question's by a copying change: a digit changed, two digits swapped, or the decimal point moved."
+    },
+    {
+      "id": "copy.from_own_step",
+      "type": "execution",
+      "title": "Value copied wrongly from an earlier step",
+      "description": "The student's own earlier result is rewritten wrongly on the next line."
+    },
+    {
+      "id": "term.dropped",
+      "type": "execution",
+      "title": "Term dropped while rewriting",
+      "description": "A term present in the previous step disappears when the expression is rewritten."
+    },
+    {
+      "id": "sign.dropped",
+      "type": "execution",
+      "title": "Sign dropped in one place",
+      "description": "A single minus sign is lost in an otherwise correct step, e.g. -3x = 12 -> x = 4."
+    },
+    {
+      "id": "rounding.premature",
+      "type": "execution",
+      "title": "Rounded too early",
+      "description": "An intermediate value is rounded, so the final answer is outside the accuracy asked for."
+    },
+    {
+      "id": "rounding.wrong_place",
+      "type": "execution",
+      "title": "Rounded to the wrong accuracy",
+      "description": "The student rounds to a different number of decimal places or significant figures from the one asked for."
+    },
+    {
+      "id": "rounding.sig_fig_zeros",
+      "type": "conceptual",
+      "title": "Leading zeros counted as significant figures",
+      "description": "In 0.0047 the first two zeros after the point are counted as significant figures."
+    },
+    {
+      "id": "calculator.wrong_mode",
+      "type": "execution",
+      "title": "Calculator in the wrong angle mode",
+      "description": "A trigonometric value is found with the calculator set to radians instead of degrees."
+    },
+    {
+      "id": "units.not_converted",
+      "type": "execution",
+      "title": "Unit not converted",
+      "description": "A quantity is used in the unit it was given in, when the working needs another unit, e.g. kg used where g is needed."
+    },
+    {
+      "id": "expand.cross_term_sign",
+      "type": "execution",
+      "title": "Sign lost on a cross term",
+      "description": "All products in an expansion are formed but one cross term has the wrong sign, e.g. (x + 2)(x - 7) -> x^2 - 7x - 2x - 14."
+    },
+    {
+      "id": "expand.firsts_and_lasts",
+      "type": "conceptual",
+      "title": "Only the first and last terms multiplied",
+      "description": "(a + b)(c + d) treated as ac + bd, with both cross terms missing."
+    },
+    {
+      "id": "expand.partial_distribution",
+      "type": "conceptual",
+      "title": "Only one term multiplied by the bracket",
+      "description": "A number outside a bracket multiplies only the first term inside it, e.g. 4(x + 3) -> 4x + 3."
+    },
+    {
+      "id": "expand.square_of_sum",
+      "type": "conceptual",
+      "title": "Square of a sum taken as the sum of squares",
+      "description": "(a + b)^2 written as a^2 + b^2."
+    },
+    {
+      "id": "expand.negative_outside_bracket",
+      "type": "either",
+      "title": "Sign wrong with a negative outside a bracket",
+      "description": "With a negative number outside a bracket, the sign of the second product is wrong, e.g. -3(x - 4) -> -3x - 12."
+    },
+    {
+      "id": "collect.like_terms_sign",
+      "type": "execution",
+      "title": "Like terms combined with the wrong sign",
+      "description": "Correct terms are collected with a sign error, e.g. 3x - 8x -> 5x."
+    },
+    {
+      "id": "collect.unlike_terms",
+      "type": "conceptual",
+      "title": "Unlike terms combined",
+      "description": "Terms with different variables or powers are added together, e.g. 3x + 2x^2 -> 5x^3."
+    },
+    {
+      "id": "factorise.pair_signs_swapped",
+      "type": "execution",
+      "title": "Factor pair with the signs swapped",
+      "description": "The right pair of numbers is chosen but the signs go to the wrong brackets, so the middle term has the wrong sign."
+    },
+    {
+      "id": "factorise.pair_sums_wrong",
+      "type": "conceptual",
+      "title": "Factor pair that multiplies but does not add",
+      "description": "A pair of numbers is chosen only because it multiplies to the constant term, without checking it gives the middle term."
+    },
+    {
+      "id": "factorise.incomplete",
+      "type": "either",
+      "title": "Not fully factorised",
+      "description": "A common factor is left inside the bracket."
+    },
+    {
+      "id": "equations.inverse_wrong",
+      "type": "conceptual",
+      "title": "Wrong inverse operation",
+      "description": "A term or factor is moved across the equals sign without the right inverse operation, e.g. 2x + 9 = 21 -> 2x = 30, or at = b -> t = b - a."
+    },
+    {
+      "id": "equations.coefficient_dropped",
+      "type": "execution",
+      "title": "Coefficient dropped",
+      "description": "The student reaches kx = c and then writes x = c."
+    },
+    {
+      "id": "equations.divide_wrong_way",
+      "type": "either",
+      "title": "Divided the wrong way round",
+      "description": "From kx = c the student writes x = k / c."
+    },
+    {
+      "id": "equations.only_one_side",
+      "type": "conceptual",
+      "title": "Operation applied to one side only",
+      "description": "Both sides are not treated the same, e.g. multiplying only the left side to clear a fraction."
+    },
+    {
+      "id": "equations.divide_by_variable",
+      "type": "conceptual",
+      "title": "Both sides divided by the unknown",
+      "description": "An equation such as x^2 = 3x is divided by x, losing the solution x = 0."
+    },
+    {
+      "id": "simultaneous.wrong_combination",
+      "type": "conceptual",
+      "title": "Equations combined the wrong way",
+      "description": "Equations are added where subtracting would eliminate a variable, or the other way round, so no variable is eliminated."
+    },
+    {
+      "id": "simultaneous.rhs_combined_wrongly",
+      "type": "execution",
+      "title": "Right-hand sides combined wrongly",
+      "description": "The left sides are combined correctly but the right sides are added or subtracted wrongly."
+    },
+    {
+      "id": "simultaneous.substitution_slip",
+      "type": "execution",
+      "title": "Slip when substituting back",
+      "description": "The first unknown is right, and an arithmetic slip is made substituting it to find the second."
+    },
+    {
+      "id": "simultaneous.not_scaled_fully",
+      "type": "either",
+      "title": "Only part of an equation multiplied",
+      "description": "An equation is multiplied to match coefficients, but one term is left unmultiplied."
+    },
+    {
+      "id": "quadratics.root_signs",
+      "type": "either",
+      "title": "Roots read off the brackets with the signs unchanged",
+      "description": "From (x + p)(x - q) = 0 the student gives x = p and x = -q."
+    },
+    {
+      "id": "quadratics.formula_minus_b",
+      "type": "either",
+      "title": "Sign of -b in the formula",
+      "description": "-b is taken as b, or the sign of b is mishandled, when substituting into the quadratic formula."
+    },
+    {
+      "id": "quadratics.formula_division",
+      "type": "conceptual",
+      "title": "Only part of the formula divided by 2a",
+      "description": "Only the square root, or only -b, is divided by 2a."
+    },
+    {
+      "id": "quadratics.cts_not_halved",
+      "type": "conceptual",
+      "title": "Coefficient not halved when completing the square",
+      "description": "x^2 + 6x written as (x + 6)^2 - 36 instead of using half the coefficient of x."
+    },
+    {
+      "id": "quadratics.cts_constant_sign",
+      "type": "either",
+      "title": "Square added instead of subtracted",
+      "description": "(x + p)^2 + p^2 written for x^2 + 2px."
+    },
+    {
+      "id": "negative.squared_negative",
+      "type": "either",
+      "title": "A negative number squared gives a negative",
+      "description": "(-a)^2 written as -a^2. The rest of the working usually decides between slip and belief."
+    },
+    {
+      "id": "negative.subtract_negative",
+      "type": "either",
+      "title": "Subtracting a negative",
+      "description": "a - (-b) worked as a - b."
+    },
+    {
+      "id": "order_of_operations",
+      "type": "conceptual",
+      "title": "Operations done in the wrong order",
+      "description": "Addition is done before multiplication, or a power is applied after a product it should come before."
+    },
+    {
+      "id": "inequality.not_reversed",
+      "type": "conceptual",
+      "title": "Inequality not reversed",
+      "description": "Both sides are multiplied or divided by a negative number and the inequality sign is kept."
+    },
+    {
+      "id": "inequality.integer_set_bounds",
+      "type": "conceptual",
+      "title": "Strict and non-strict bounds confused",
+      "description": "The end points of an integer list are included when the inequality is strict, or left out when it is not."
+    },
+    {
+      "id": "rearrange.inverse_order",
+      "type": "conceptual",
+      "title": "Inverse operations in the wrong order",
+      "description": "When changing the subject, operations are undone in the order they were applied instead of the reverse order."
+    },
+    {
+      "id": "roots.split_over_sum",
+      "type": "conceptual",
+      "title": "Square root split over a sum or difference",
+      "description": "sqrt(a - b) written as sqrt(a) - sqrt(b)."
+    },
+    {
+      "id": "sequences.difference_as_constant",
+      "type": "conceptual",
+      "title": "Common difference used as the constant",
+      "description": "For a sequence such as 4, 9, 14 the nth term is written as n + 5."
+    },
+    {
+      "id": "sequences.zero_term",
+      "type": "execution",
+      "title": "Zero term worked out wrongly",
+      "description": "The method for the nth term is right but the term before the first is calculated wrongly."
+    },
+    {
+      "id": "graphs.gradient_inverted",
+      "type": "conceptual",
+      "title": "Gradient inverted",
+      "description": "Gradient taken as change in x over change in y."
+    },
+    {
+      "id": "graphs.gradient_sign",
+      "type": "either",
+      "title": "Sign of the gradient lost",
+      "description": "A gradient that should be negative is given as positive, or the other way round."
+    },
+    {
+      "id": "graphs.intercept_confused",
+      "type": "conceptual",
+      "title": "Gradient and intercept confused",
+      "description": "In y = mx + c the values of m and c are swapped or misidentified."
+    },
+    {
+      "id": "graphs.parallel_perpendicular",
+      "type": "conceptual",
+      "title": "Perpendicular gradient taken as the same or as the negative",
+      "description": "A perpendicular line is given the same gradient, or only the negative, instead of the negative reciprocal."
+    },
+    {
+      "id": "fractions.add_tops_and_bottoms",
+      "type": "conceptual",
+      "title": "Numerators and denominators added",
+      "description": "a/b + c/d written as (a + c)/(b + d)."
+    },
+    {
+      "id": "fractions.divide_no_reciprocal",
+      "type": "conceptual",
+      "title": "Division without the reciprocal",
+      "description": "Dividing by a fraction is done by multiplying by it, or by dividing numerators and denominators where they do not divide exactly."
+    },
+    {
+      "id": "fractions.equivalent_scaled_one_part",
+      "type": "conceptual",
+      "title": "Only one part of a fraction scaled",
+      "description": "The denominator is changed to a common denominator but the numerator is not scaled to match."
+    },
+    {
+      "id": "fractions.mixed_number_conversion",
+      "type": "execution",
+      "title": "Mixed number converted wrongly",
+      "description": "The method for converting a mixed number is right but the multiplication or addition slips."
+    },
+    {
+      "id": "fractions.of_amount_wrong_operation",
+      "type": "conceptual",
+      "title": "Fraction of an amount with the wrong operation",
+      "description": "To find 3/5 of an amount the student divides by 3 and multiplies by 5."
+    },
+    {
+      "id": "percent.as_whole_number",
+      "type": "conceptual",
+      "title": "The percentage used as a number",
+      "description": "The percentage is added or multiplied as it is, e.g. a 15% increase on 60 worked as 60 + 15."
+    },
+    {
+      "id": "percent.reverse_from_new",
+      "type": "conceptual",
+      "title": "Reverse percentage taken from the new amount",
+      "description": "To find an original value, the percentage is taken of the new value and added or subtracted."
+    },
+    {
+      "id": "percent.change_undone_by_same",
+      "type": "conceptual",
+      "title": "A percentage change undone by the same percentage",
+      "description": "Assumes a decrease of r% is reversed by an increase of r%, or the other way round."
+    },
+    {
+      "id": "percent.compound_as_simple",
+      "type": "conceptual",
+      "title": "Compound change treated as simple",
+      "description": "Interest or depreciation over n years is worked as n times one year's change on the original amount."
+    },
+    {
+      "id": "percent.multiplier_wrong",
+      "type": "either",
+      "title": "Wrong multiplier for a percentage change",
+      "description": "A 6% increase written as x 1.6, or a 15% decrease as x 0.15."
+    },
+    {
+      "id": "percent.change_wrong_base",
+      "type": "conceptual",
+      "title": "Percentage change over the wrong base",
+      "description": "The change is divided by the new value instead of the original."
+    },
+    {
+      "id": "percent.part_whole_inverted",
+      "type": "either",
+      "title": "Part and whole swapped",
+      "description": "To write a part as a percentage of a whole, the whole is divided by the part."
+    },
+    {
+      "id": "ratio.part_as_fraction",
+      "type": "conceptual",
+      "title": "Ratio part used as a fraction of the other part",
+      "description": "Sharing in the ratio 2 : 3 by taking 2/3 of the total, instead of 2/5."
+    },
+    {
+      "id": "ratio.share_by_parts_count",
+      "type": "conceptual",
+      "title": "Shared by the number of people, not the parts",
+      "description": "An amount is divided by the number of terms in the ratio instead of the total number of parts."
+    },
+    {
+      "id": "proportion.additive",
+      "type": "conceptual",
+      "title": "Additive instead of multiplicative reasoning",
+      "description": "A proportion is scaled by adding the same amount instead of multiplying by the same factor."
+    },
+    {
+      "id": "proportion.inverse_as_direct",
+      "type": "conceptual",
+      "title": "Inverse proportion treated as direct",
+      "description": "More workers are assumed to take more time."
+    },
+    {
+      "id": "indices.multiply_powers",
+      "type": "conceptual",
+      "title": "Indices multiplied when multiplying powers",
+      "description": "a^m x a^n written as a^(mn)."
+    },
+    {
+      "id": "indices.power_of_power_added",
+      "type": "conceptual",
+      "title": "Indices added for a power of a power",
+      "description": "(a^m)^n written as a^(m + n)."
+    },
+    {
+      "id": "indices.negative_power",
+      "type": "conceptual",
+      "title": "Negative index gives a negative number",
+      "description": "a^-n taken as -a^n."
+    },
+    {
+      "id": "indices.zero_power",
+      "type": "conceptual",
+      "title": "Zero index gives zero",
+      "description": "a^0 taken as 0."
+    },
+    {
+      "id": "indices.coefficient_powered_wrongly",
+      "type": "either",
+      "title": "Coefficient not raised to the power",
+      "description": "(3x^2)^3 written as 3x^6."
+    },
+    {
+      "id": "standard_form.not_adjusted",
+      "type": "either",
+      "title": "Not adjusted to standard form",
+      "description": "A result such as 24 x 10^5 is left with a first number outside 1 to 10, or adjusted with the power moved the wrong way."
+    },
+    {
+      "id": "hcf_lcm.confused",
+      "type": "conceptual",
+      "title": "HCF and LCM confused",
+      "description": "The lowest common multiple is found when the highest common factor is asked for, or the other way round."
+    },
+    {
+      "id": "bounds.wrong_combination",
+      "type": "conceptual",
+      "title": "Bounds combined the wrong way",
+      "description": "The upper bound of a difference or quotient is found by using both upper bounds."
+    },
+    {
+      "id": "bounds.half_unit",
+      "type": "conceptual",
+      "title": "Bound not half a unit away",
+      "description": "A value correct to the nearest 10 is given bounds of plus or minus 10, or plus or minus 1."
+    },
+    {
+      "id": "area.triangle_no_half",
+      "type": "conceptual",
+      "title": "Triangle area without the half",
+      "description": "Area of a triangle worked out as base x height."
+    },
+    {
+      "id": "area.perimeter_confused",
+      "type": "conceptual",
+      "title": "Area and perimeter confused",
+      "description": "Lengths are added when an area is asked for, or multiplied when a perimeter is asked for."
+    },
+    {
+      "id": "perimeter.two_sides_only",
+      "type": "either",
+      "title": "Only two sides counted in a perimeter",
+      "description": "The perimeter of a rectangle is taken as length + width."
+    },
+    {
+      "id": "area.slant_height",
+      "type": "conceptual",
+      "title": "Slant length used as height",
+      "description": "The sloping side of a parallelogram, triangle or trapezium is used as its perpendicular height."
+    },
+    {
+      "id": "area.units_conversion",
+      "type": "conceptual",
+      "title": "Area units converted with a length factor",
+      "description": "cm^2 to m^2 converted by dividing by 100."
+    },
+    {
+      "id": "circle.radius_diameter",
+      "type": "either",
+      "title": "Radius and diameter confused",
+      "description": "The diameter is used where the radius is needed, or the other way round."
+    },
+    {
+      "id": "circle.formula_mixed",
+      "type": "conceptual",
+      "title": "Circumference and area formulae mixed",
+      "description": "2 pi r used for area, or pi r^2 for circumference."
+    },
+    {
+      "id": "circle.r_squared_as_2r",
+      "type": "conceptual",
+      "title": "r squared worked as 2r",
+      "description": "pi r^2 evaluated as pi x 2r."
+    },
+    {
+      "id": "circle.arc_fraction",
+      "type": "conceptual",
+      "title": "Sector or arc without the angle fraction",
+      "description": "The whole circle's area or circumference is given, or the angle is used as the fraction directly."
+    },
+    {
+      "id": "angles.polygon_interior_sum",
+      "type": "conceptual",
+      "title": "Wrong interior angle sum",
+      "description": "The interior angles of an n-sided polygon are taken to add up to n x 180 or a fixed 360."
+    },
+    {
+      "id": "angles.parallel_rule",
+      "type": "conceptual",
+      "title": "Parallel-line angle facts mixed up",
+      "description": "Co-interior angles are taken as equal, or alternate angles as adding to 180."
+    },
+    {
+      "id": "angles.exterior_interior",
+      "type": "conceptual",
+      "title": "Exterior and interior angles confused",
+      "description": "360 / n is given as the interior angle."
+    },
+    {
+      "id": "angles.isosceles_wrong_pair",
+      "type": "conceptual",
+      "title": "Wrong pair of equal angles in an isosceles triangle",
+      "description": "The apex angle is taken as equal to a base angle."
+    },
+    {
+      "id": "pythagoras.add_for_short_side",
+      "type": "conceptual",
+      "title": "Squares added to find a shorter side",
+      "description": "The squares of the hypotenuse and a shorter side are added instead of subtracted."
+    },
+    {
+      "id": "pythagoras.no_square_root",
+      "type": "either",
+      "title": "Square root not taken",
+      "description": "The result for c^2 is given as c."
+    },
+    {
+      "id": "pythagoras.sides_not_squared",
+      "type": "conceptual",
+      "title": "Sides added without squaring",
+      "description": "The hypotenuse is taken as the sum of the other two sides."
+    },
+    {
+      "id": "trig.wrong_ratio",
+      "type": "conceptual",
+      "title": "Wrong trigonometric ratio",
+      "description": "Sine, cosine and tangent are used with the wrong pair of sides."
+    },
+    {
+      "id": "trig.inverse_not_used",
+      "type": "conceptual",
+      "title": "Inverse function not used to find an angle",
+      "description": "From sin x = 0.6 the student writes x = sin 0.6 or x = 0.6."
+    },
+    {
+      "id": "trig.rearrange_wrong",
+      "type": "either",
+      "title": "Trig equation rearranged wrongly",
+      "description": "From cos 40 = 7 / x the student writes x = 7 x cos 40."
+    },
+    {
+      "id": "similarity.area_factor_linear",
+      "type": "conceptual",
+      "title": "Area or volume scaled by the length factor",
+      "description": "The linear scale factor is used for areas or volumes instead of its square or cube."
+    },
+    {
+      "id": "similarity.scale_factor_inverted",
+      "type": "either",
+      "title": "Scale factor inverted",
+      "description": "The scale factor from the large shape to the small one is used the wrong way round."
+    },
+    {
+      "id": "volume.surface_area_confused",
+      "type": "conceptual",
+      "title": "Volume and surface area confused",
+      "description": "A volume formula is used for surface area or the other way round."
+    },
+    {
+      "id": "volume.faces_missed",
+      "type": "either",
+      "title": "Faces missed in a surface area",
+      "description": "Only three faces of a cuboid are counted, or a cylinder's ends are left out."
+    },
+    {
+      "id": "volume.cylinder_missing_square",
+      "type": "either",
+      "title": "Radius not squared in a volume",
+      "description": "Volume of a cylinder worked as pi x r x h."
+    },
+    {
+      "id": "compound.speed_formula",
+      "type": "conceptual",
+      "title": "Speed, distance and time formula mixed up",
+      "description": "Time worked out as distance x speed, or speed as time / distance."
+    },
+    {
+      "id": "compound.time_as_decimal",
+      "type": "conceptual",
+      "title": "Minutes treated as hundredths of an hour",
+      "description": "2 hours 30 minutes written as 2.3 hours."
+    },
+    {
+      "id": "compound.density_formula",
+      "type": "conceptual",
+      "title": "Density formula mixed up",
+      "description": "Mass found by dividing density by volume."
+    },
+    {
+      "id": "stats.mean_of_frequencies",
+      "type": "conceptual",
+      "title": "Mean of the frequencies",
+      "description": "In a frequency table, the frequencies are averaged instead of the data values."
+    },
+    {
+      "id": "stats.mean_divide_by_groups",
+      "type": "conceptual",
+      "title": "Divided by the number of rows",
+      "description": "The sum of fx is divided by the number of rows in the table instead of the total frequency."
+    },
+    {
+      "id": "stats.mean_of_means",
+      "type": "conceptual",
+      "title": "Means of groups averaged without weighting",
+      "description": "The mean of two groups of different sizes is taken as the mean of the two group means."
+    },
+    {
+      "id": "stats.grouped_wrong_value",
+      "type": "conceptual",
+      "title": "Group end point used instead of midpoint",
+      "description": "An estimate of the mean from grouped data uses the upper or lower class boundary."
+    },
+    {
+      "id": "stats.median_unordered",
+      "type": "conceptual",
+      "title": "Median of unordered data",
+      "description": "The middle value is taken without putting the data in order."
+    },
+    {
+      "id": "stats.median_position",
+      "type": "either",
+      "title": "Median position worked out wrongly",
+      "description": "For n values the median is taken as the (n/2)th value or the value n/2 itself."
+    },
+    {
+      "id": "stats.range_as_list_end",
+      "type": "conceptual",
+      "title": "Range from the ends of an unordered list",
+      "description": "Range taken as the last value minus the first as listed."
+    },
+    {
+      "id": "stats.mode_as_frequency",
+      "type": "conceptual",
+      "title": "Mode given as the highest frequency",
+      "description": "The largest frequency is given instead of the value it belongs to."
+    },
+    {
+      "id": "stats.pie_angle",
+      "type": "conceptual",
+      "title": "Pie chart angle from the frequency",
+      "description": "The frequency is used as the angle, or the angle is not scaled to 360."
+    },
+    {
+      "id": "prob.and_added",
+      "type": "conceptual",
+      "title": "Probabilities added for 'and'",
+      "description": "The probability of two independent events both happening is found by adding."
+    },
+    {
+      "id": "prob.or_multiplied",
+      "type": "conceptual",
+      "title": "Probabilities multiplied for 'or'",
+      "description": "Mutually exclusive outcomes are multiplied instead of added."
+    },
+    {
+      "id": "prob.without_replacement",
+      "type": "conceptual",
+      "title": "Without replacement treated as with",
+      "description": "The second probability is not adjusted after an item is removed."
+    },
+    {
+      "id": "prob.one_route_only",
+      "type": "conceptual",
+      "title": "Only one route counted",
+      "description": "'One of each' is found from one order only, missing the other route through the tree."
+    },
+    {
+      "id": "prob.outcomes_not_equally_likely",
+      "type": "conceptual",
+      "title": "Outcomes listed that are not equally likely",
+      "description": "For two coins, HT and TH are counted as one outcome, giving three outcomes instead of four."
+    },
+    {
+      "id": "prob.complement",
+      "type": "either",
+      "title": "Complement worked out wrongly",
+      "description": "P(not A) is taken as something other than 1 - P(A)."
+    },
+    {
+      "id": "prob.expected_frequency",
+      "type": "conceptual",
+      "title": "Expected frequency without multiplying",
+      "description": "The probability is given as the expected number of outcomes, or divided by the number of trials."
+    }
+  ]
+}
